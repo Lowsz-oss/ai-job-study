@@ -97,9 +97,57 @@
 # 登录成功
 # 用到的知识： while、if、break、变量计数
 # 这题是猜数字游戏的变体，考你对 while + break + 计数的掌握。
-abc=int(input("请输入密码:"))
-print("预设密码是:123456")
-
+# n="123456"
+# count=0
+# scc=False
+# while count<3:
+#     put=input("请输入密码:")
+#     count+=1
+#     if put==n:
+#         print("登录成功")
+#         scc=True
+#         break
+#     else:
+#         print("密码错误")
+# if not scc:
+#     print("账户锁定")
+# 题目：验证码验证
+# 场景：
+# 用户登录时，系统发送一个验证码 "8888"。用户最多输入 3 次验证码。
+# 输对 → 提示“验证成功”
+# 3 次都错 → 提示“验失败，请稍后重试”
+# 要求
+# 预设验证码写死在代码里："8888"
+# 最多让用户输入 3 次
+# 输对 → 提示“验证成功”，退出
+# 3 次都错 → 提示“验证失败，请稍后重试”
+# 每次输错，提示“验证码错误，还剩 X 次”
+# score="8888"
+# count=0
+# us=False
+# while count<3:
+#     scores=input("请输入验证码:")
+#     count+=1
+#     if scores==score:
+#         print("验证成功")
+#         us=True
+#         break
+#     else:
+#         print(f"验证码错误,还剩{3-count}")
+# if not us:
+#     print("验证失败，请稍后重试")
+# score="8888"
+# count=0
+# for i in range(3):
+#     name=input("请输入验证码:")
+#     count+=1
+#     if score==name:
+#         print("验证成功")
+#         break
+#     else:
+#         print(f"验证码错误还剩{3-count}")
+# else:
+#     print("验证失败，请稍后重试")
 # 综合题四：九九乘法表（进阶）
 # 要求：
 # 输出九九乘法表，格式：
@@ -109,3 +157,7 @@ print("预设密码是:123456")
 # 1*3=3 2*3=6 3*3=9
 # ...
 # 用到的知识： for 嵌套、range、print 的 end=
+for x in range(1,10):
+    for y in range(1,x+1):
+        print(f"{y}*{x}={y*x}",end="  ")
+    print()

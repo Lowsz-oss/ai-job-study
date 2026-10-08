@@ -4,5 +4,5 @@ if i>10:
 elif i==10:
     print("等于10")
 else:
-print("小于10")
+    print("小于10")
 
