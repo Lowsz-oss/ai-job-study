@@ -48,16 +48,16 @@
 # 输入不为 0 时，total += score、count += 1
 
 # 平均值 = total / count
-total=0
-count=0
-while True:
-    score=int(input("请输入数字(0结束):"))
-    if score==0:
-        break
-    total+=score
-    count+=1
-print(f"总和:{total}")
-print(f"平均值:{total/count}")
+# total=0
+# count=0
+# while True:
+#     score=int(input("请输入数字(0结束):"))
+#     if score==0:
+#         break
+#     total+=score
+#     count+=1
+# print(f"总和:{total}")
+# print(f"平均值:{total/count}")
 # # 第二题：找最大值
 # # 用到：while True、break、比较
 # # 题目：
@@ -90,5 +90,61 @@ print(f"平均值:{total/count}")
 #         break
 #     nums.append(score)
 # print(f"最大值:{max(nums)}")
+# 综合题一：简易计算器（完整版）
+# 用到：input()、float()、if/elif/else、and/or
+# 题目：
+# 输入两个数
+# 输入运算符（+ - * /）
+# 输出结果
+# 除数为 0 时，提示 "除数不能为0"
+# 运算符不支持时，提示 "不支持的运算符"
+# 测试六组：
+# 输入	期望
+# 3 + 5	8.0
+# 10 - 4	6.0
+# 6 * 7	42.0
+# 20 / 4	5.0
+# 10 / 0	除数不能为0
+# 10 % 3	不支持的运算符
+# 这题你 W04 做过，这次重做，看能不能独立写对。
+score=float(input("请输入数字："))
+txt=input("请输入运算符(+,-,*,/):")
+scores=float(input("请输入数字:"))
+if scores==0:
+    print(f"除数不能为0{txt}/{scores!=0}")
 
+
+# 综合题二：猜数字游戏
+# 用到：random、while、if、break、input()、int()
+# 题目：
+# 用 random.randint(1, 100) 生成答案
+# 循环让用户猜
+# 猜大了提示“大了”，猜小了提示“小了”
+# 猜对了提示“猜对了”并结束
+# 记录猜了几次，最后输出
+# 测试： 自己猜，直到猜对。
+# 这题你 W04 做过，这次重做。
+# 综合题三：成绩统计
+# 用到：input()、int()、while、break、列表、max、min、sum、len
+# 题目：
+# 循环输入成绩，输入 -1 结束
+# 输出：所有成绩、最高分、最低分、平均分、成绩个数
+# 测试： 输入 88、95、72、-1
+# 期望：
+# text
+# 所有成绩： [88, 95, 72]
+# 最高分： 95
+# 最低分： 72
+# 平均分： 85.0
+# 成绩个数： 3
+# 这题你刚做过，重做一遍。
+# 综合题四：去重
+# 用到：for、if、in、not in、append
+# 题目：
+# python
+# nums = [1, 3, 2, 3, 1, 5, 2, 4]
+# 输出：
+# text
+# [1, 3, 2, 5, 4]
+# 这题你跑过，重做一遍。
     
