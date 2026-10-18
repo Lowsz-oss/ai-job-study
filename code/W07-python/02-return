@@ -1,0 +1,95 @@
+# 第一题：求最大值函数
+# 用到：def、参数、if、return
+# 题目：
+# 写一个函数 max_of_three(a, b, c)，返回三个数里最大的。
+# 调用
+# python
+# print(max_of_three(3, 7, 2))     # 7
+# print(max_of_three(10, 5, 8))    # 10
+# print(max_of_three(1, 2, 3))     # 3
+# 要求：
+# 不用内置 max，用 if 比较
+# 用 return 返回最大值
+# 提示：
+# 先假设 a 最大，存进变量
+# 如果 b 更大，换成 b
+# 如果 c 更大，换成 c
+# 最后 return 这个变量
+# def max_of_three(a,b,c):
+#     num=a
+#     if b>num:
+#         num=b
+#     if c>num:
+#         num=c
+#     return num
+# print(max_of_three(3,7,2))
+# print(max_of_three(10,5,8))
+# print(max_of_three(1,2,3))
+# print(max_of_three(5,1,10))
+# # 第二题：偶数判断函数
+# # 用到：def、参数、if、return
+# # 题目：
+# # 写一个函数 is_even(num)，判断数字是不是偶数。
+# # 是偶数 → 返回 True
+# # 不是偶数 → 返回 False
+# # 调用：
+# # python
+# # print(is_even(4))     # True
+# # print(is_even(7))     # False
+# # print(is_even(0))     # True
+# # 要求：
+# # 用 % 取余，num % 2 == 0 是偶数
+# # 用 return 返回 True 或 False
+# def is_even(num):
+#     if num%2==0:
+#         return True
+#     else:
+#         return False
+# print(is_even(4))
+# print(is_even(7))
+# print(is_even(0))
+# 第一题：求最小值函数
+# 用到：def、参数、if、return
+# 题目：
+# 写一个函数 min_of_three(a, b, c)，返回三个数里最小的。
+# 要求：
+# 不用内置 min，用 if 比较
+# 用 return 返回最小值
+# 注意：找最小值，比较符号和找最大值相反
+# 测试：
+# python
+# print(min_of_three(3, 7, 2))     # 2
+# print(min_of_three(10, 5, 8))    # 5
+# print(min_of_three(1, 2, 3))     # 1
+def min_of_three(a,b,c):
+    num=a
+    if b<num:
+        num=b
+    if c<num:
+        num=c
+    return num
+print(min_of_three(3,7,2))
+print(min_of_three(10,5,8))
+print(min_of_three(1,2,3))
+# 第二题：判断成绩等级
+# 用到：def、参数、if/elif/else、return
+# 题目：
+# 写一个函数 grade(score)：
+# 90 及以上 → 返回 "优秀"
+# 60–89 → 返回 "及格"
+# 60 以下 → 返回 "不及格"
+# 测试：
+# python
+# print(grade(95))    # 优秀
+# print(grade(75))    # 及格
+# print(grade(30))    # 不及格
+def grade(score):
+    if score>=90:
+        return "优秀"
+    elif score>=60:
+        return "及格"
+    else:
+        return "不及格"
+print(grade(95))
+print(grade(75))
+print(grade(30))
