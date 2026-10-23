@@ -107,12 +107,6 @@
 # 10 / 0	除数不能为0
 # 10 % 3	不支持的运算符
 # 这题你 W04 做过，这次重做，看能不能独立写对。
-score=float(input("请输入数字："))
-txt=input("请输入运算符(+,-,*,/):")
-scores=float(input("请输入数字:"))
-if scores==0:
-    print(f"除数不能为0{txt}/{scores!=0}")
-
 
 # 综合题二：猜数字游戏
 # 用到：random、while、if、break、input()、int()
@@ -124,6 +118,7 @@ if scores==0:
 # 记录猜了几次，最后输出
 # 测试： 自己猜，直到猜对。
 # 这题你 W04 做过，这次重做。
+
 # 综合题三：成绩统计
 # 用到：input()、int()、while、break、列表、max、min、sum、len
 # 题目：
@@ -138,6 +133,12 @@ if scores==0:
 # 平均分： 85.0
 # 成绩个数： 3
 # 这题你刚做过，重做一遍。
+while True:
+    score=int(input("请输入成绩(-1结束):"))
+    if score==-1:
+        break
+    elif max(score):
+        print
 # 综合题四：去重
 # 用到：for、if、in、not in、append
 # 题目：

@@ -31,6 +31,6 @@
 # num.sort(reverse=True)
 # print("True",num)
 
-score={"苹果":3,"香蕉":2,"橘子":1}
-num=sorted(score.items(),key=lambda x:x[1],reverse=True)
-print(num)
+# score={"苹果":3,"香蕉":2,"橘子":1}
+# num=sorted(score.items(),key=lambda x:x[1],reverse=True)
+# print(num)

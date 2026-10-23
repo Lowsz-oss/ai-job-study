@@ -1,0 +1,7 @@
+f=open("text.txt","w")
+f.write("hello python")
+f.close()
+f=open("text.txt","r")
+x=f.read()
+print(x)
+f.close()
