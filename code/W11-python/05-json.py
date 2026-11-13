@@ -31,6 +31,9 @@ book_list=[
 with open("book.json","w",encoding="utf-8")as f:
     json.dump(book_list,f,ensure_ascii=False)
 print("保存成功")
+with open("test,json","r",encoding="utf-8")as f:
+    data=json.dump(f)
+books=[]
 b=Book("三体","刘慈欣")
 d=b.to_dict()
 print(d)

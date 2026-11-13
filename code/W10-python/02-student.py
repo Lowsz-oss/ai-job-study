@@ -66,9 +66,7 @@ class Library:
         for b in self.books:
             b.show()
 c1=Book("《三体》","刘慈欣")
-c1.show()
 c2=Book("《活着》","余华")
-c2.show()
 lib=Library()
 lib.add_book(c1)
 lib.add_book(c2)

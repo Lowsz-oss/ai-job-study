@@ -87,23 +87,23 @@ print(safe_append_note(""))
 # 选 2，看是否读出来
 # 选 3，退出
 # 重新运行程序，直接选 2，看“你好”还在不在
-while True:
-    print("1写入文件")
-    print("2.读取文件")
-    print("3.退出")
-    score=input("请输入你的选择:")
-    if score=="1":
-        y=input("请输入你要写入的内容：")
-        with open("name.txt","w")as f:
-            f.write(y)
-    elif score=="2":
-        try:
-            with open("name.txt","r")as f:
-                x=f.read()
-                print(f"读取成功:{x}")
-        except FileNotFoundError:
-            print("暂无此内容")
-    elif score=="3":
-        break
-    else:
-        print("输入无效，请输入1-3")
+# while True:
+#     print("1写入文件")
+#     print("2.读取文件")
+#     print("3.退出")
+#     score=input("请输入你的选择:")
+#     if score=="1":
+#         y=input("请输入你要写入的内容：")
+#         with open("name.txt","w")as f:
+#             f.write(y)
+#     elif score=="2":
+#         try:
+#             with open("name.txt","r")as f:
+#                 x=f.read()
+#                 print(f"读取成功:{x}")
+#         except FileNotFoundError:
+#             print("暂无此内容")
+#     elif score=="3":
+#         break
+#     else:
+#         print("输入无效，请输入1-3")

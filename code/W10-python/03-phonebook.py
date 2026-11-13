@@ -30,35 +30,37 @@
 # add_contact 里，先判断 if contact.name in self.contacts:，在就提示已存在，不在就 self.contacts[contact.name] = contact。
 # show_all 里，for c in self.contacts.values(): 然后 c.show()。
 # find_contact 里，if name in self.contacts: 就 self.contacts[name].show()，否则提示查无此人。
-class Contact:
-    def __init__(self,name,phone):
-        self.name=name
-        self.phone=phone
-    def show(self):
-        print(f"姓名：{self.name},电话：{self.phone}")
-class Phonebook:
-    def __init__(self):
-        self.contacts={}
-    def add_contact(self,contact):
-        if contact.name in self.contacts:
-            print("联系人已存在") 
-        else:
-            self.contacts[contact.name]=contact
-    def show_all(self):
-        for i in self.contacts.values():
-            i.show()
-    def find_contact(self,name):
-        if name in self.contacts:
-            self.contacts[name].show()
-        else:
-            print("查无此人")
-c1 = Contact("张三", "138")   # 造 Contact 对象
-c2 = Contact("李四", "139")
+# class Contact:
+#     def __init__(self,name,phone):
+#         self.name=name
+#         self.phone=phone
+#     def show(self):
+#         print(f"姓名：{self.name},电话：{self.phone}")
+# class Phonebook:
+#     def __init__(self):
+#         self.contacts={}
+#     def add_contact(self,contact):
+#         if contact.name in self.contacts:
+#             print("联系人已存在") 
+#         else:
+#             self.contacts[contact.name]=contact
+#     def show_all(self):
+#         for i in self.contacts.values():
+#             i.show()
+#     def find_contact(self,name):
+#         if name in self.contacts:
+#             self.contacts[name].show()
+#         else:
+#             print("查无此人")
+# c1 = Contact("张三", "138")   # 造 Contact 对象
+# c2 = Contact("李四", "139")
 
-book = Phonebook()
-book.add_contact(c1)
-book.add_contact(c2)
+# book = Phonebook()
+# book.add_contact(c1)
+# book.add_contact(c2)
 
-book.show_all()               # 加上 book.
-book.find_contact("张三")
-book.find_contact("王五")
+# book.show_all()               # 加上 book.
+# book.find_contact("张三")
+# book.find_contact("王五")
+
+
