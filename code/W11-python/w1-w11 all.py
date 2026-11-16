@@ -5,7 +5,20 @@
 # 计算它们的和，赋值给变量 result。
 # 用 print 和 f-string 打印出一句话：10 + 20 的结果是: 30。
 # (提示：f-string 是 print(f"xxx{变量}yyy"))
-a=10 
-b=20
-result=int(a+b)
-print(f"10+20的结果是:{result}")
+# a=10 
+# b=20
+# result=int(a+b)
+# print(f"10+20的结果是:{result}")
+# W02 实战题：BMI 计算器
+# 在 code/ 下新建一个文件 review_w02.py。
+# 题目要求：
+# 让用户输入身高（米，比如 1.75）和体重（公斤，比如 65）。
+# 必须用 float() 把输入转换成小数。
+# 计算 BMI，公式是：体重 / (身高 * 身高)。
+# 打印出结果，保留两位小数。
+# 提示（W08 复习）：想保留两位小数，在 f-string 里写 {bmi:.2f}
+# 写完后运行，在终端里输入 1.75 和 65，把代码和终端输出一起贴过来。
+x=float(input("请输入你的身高:"))
+y=float(input("请输入你的体重:"))
+bmi=y/(x*x)
+print(f"{bmi}")
