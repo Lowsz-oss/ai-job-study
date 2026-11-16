@@ -21,4 +21,22 @@
 x=float(input("请输入你的身高:"))
 y=float(input("请输入你的体重:"))
 bmi=y/(x*x)
-print(f"{bmi}")
+# 进入 W03：条件语句与逻辑运算
+# W03 的核心是：if / elif / else、and / or / not，以及边界值的处理。
+# 实战题：BMI 健康等级判断
+# 接着上面的 BMI 算，写一个条件判断，打印出健康等级：
+# BMI < 18.5：偏瘦
+# 18.5 <= BMI < 24：正常
+# 24 <= BMI < 28：偏胖
+# BMI >= 28：肥胖
+# 要求：
+# 不要重新写身高体重了，直接拿你算出来的 bmi 变量（或者写死一个 bmi = 17.09 方便测试），用 if / elif / else 判断并打印出等级。
+
+if bmi<18.5:
+    print("偏廋")
+elif bmi<=18.5 and bmi<24:
+    print("正常") 
+elif bmi<=bmi and bmi<28:
+    print("偏胖")
+else:
+    print("肥胖")
