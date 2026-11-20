@@ -65,11 +65,11 @@ import sqlite3
 # 查询 1：查出这个班里分数最高的那个人，打印：[最高分代表] 姓名: xxx, 分数: xxx。（用 order by score desc limit 1 实现，不许用 max 聚合函数）
 # 查询 2：查出这个班里分数最低的那个人，打印：[垫底选手] 姓名: xxx, 分数: xxx。（用 order by score asc limit 1 实现）
 # 查询 3：查出这个班里年龄大于 19 岁的所有人，按分数降序排，打印列表。（用 where ... and）
-def boss_task3_top_and_bottom(class_name):
-    with(sqlite3.connect("students1.db"))as conn:
-        cursor=conn.cursor()
-        cursor.execute("select class_name,max(score),name,score from students group by where class_name=? order by score desc limit 1",(class_name,))
-        rows=cursor.fetchall()
-        return rows
-for i in boss_task3_top_and_bottom("3"):
-    print(f"[最高分数代表] 姓名:{i[2]},分数:{i[3]}")
+# def boss_task3_top_and_bottom(class_name):
+#     with(sqlite3.connect("students1.db"))as conn:
+#         cursor=conn.cursor()
+#         cursor.execute("select class_name,max(score),name,score from students group by where class_name=? order by score desc limit 1",(class_name,))
+#         rows=cursor.fetchall()
+#         return rows
+# for i in boss_task3_top_and_bottom("3"):
+#     print(f"[最高分数代表] 姓名:{i[2]},分数:{i[3]}")
