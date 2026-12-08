@@ -28,7 +28,8 @@ client = OpenAI(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "company.db")
 
-def init_db():
+def init_db()->None:
+    """初始化数据如果没有表则建表，如果没有数据则插入数据。"""
     with sqlite3.connect(DB_PATH) as conn:
         cursor = conn.cursor()
         cursor.execute("""
@@ -48,7 +49,8 @@ init_db()
 
 # ================= 4. 本地工具函数 =================
 # 👇 修改1：函数名改为 query_employee_data
-def query_employee_data(sql):
+def query_employee_data(sql:str)->str:
+    """执行传入的SQL查询并返回字符串格式的结果。查询不到返回提示语，报错返回错误信息。"""
     try:
         sql = sql.replace("```sql", "").replace("```", "").strip()
         with sqlite3.connect(DB_PATH) as conn:
@@ -61,7 +63,8 @@ def query_employee_data(sql):
     except Exception as e:
         return f"数据库报错了:{e}"
 
-def insert_employee_data(name, department, salary, hire_date):
+def insert_employee_data(name:str, department:str, salary:int, hire_date:str)->str:
+    """主要功能是新增数据。名字是字符串类型，部门属于字符串类型，工资属于整数类型，日期也是属于字符串类型。添加成功提示成功，添加失败返回报错信息"""
     try:
         with sqlite3.connect(DB_PATH) as conn:
             cursor = conn.cursor()
@@ -73,26 +76,32 @@ def insert_employee_data(name, department, salary, hire_date):
         return f"招聘失败:{e}"
 
 # 👇 修改2：函数名改为 update_employee_data
-def update_employee_data(name, new_salary=None, new_department=None):
+def update_employee_data(name:str, new_salary:int|None=None, new_department:str|None=None)->str:
+    """修改员工信息，可以修改薪资和部门。薪资用的是整数类型，部门是字符串类型。薪资和部门默认是None，表示不修改。更新成功返回提示语，报错返回错误信息。"""
     try:
         with sqlite3.connect(DB_PATH) as conn:
             cursor = conn.cursor()
-            if new_salary:
+            if new_salary is not None:
                 cursor.execute("UPDATE employees SET salary = ? WHERE name = ?", (new_salary, name))
-            if new_department:
+            if new_department is not None:
                 cursor.execute("UPDATE employees SET department = ? WHERE name = ?", (new_department, name))
             conn.commit()
+            if cursor.rowcount==0:
+                return "修改失败，没有找到该员工。"
             return f"成功更新员工 {name} 的信息!"
     except Exception as e:
         return f"更新失败:{e}"
 
 # 👇 修改3：函数名改为 delete_employee_data
-def delete_employee_data(name):
+def delete_employee_data(name:str)->str:
+    """主要功能是删除员工。姓名属于字符串类型。执行成功提示成功，执行失败返回失败信息，查无此人会返回提示语。"""
     try:
         with sqlite3.connect(DB_PATH) as conn:
             cursor = conn.cursor()
             cursor.execute("DELETE FROM employees WHERE name = ?", (name,))
             conn.commit()
+            if cursor.rowcount==0:
+                return "删除失败，没有找到该员工。"
             return f"成功解雇员工: {name}!"
     except Exception as e:
         return f"解雇失败:{e}"
