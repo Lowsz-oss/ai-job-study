@@ -1,6 +1,6 @@
 # 🤖 企业级 AI 数据管家 (AI Data Agent)
 
-👉 **[点击这里在线体验我的 AI 数据管家](http://localhost:8501/)**
+👉 **[点击这里在线体验我的 AI 数据管家](https://ai-job-study-dn6eeuwmp6jm2dn4happdge.streamlit.app)**
 
 > 💡 本项目是一个基于大语言模型（LLM）Function Calling 技术构建的智能数据库交互系统。用户无需编写任何 SQL 语句，只需通过自然语言对话，即可完成对员工数据库的查询、新增、修改与删除操作，实现了“自然语言即代码”的智能交互体验。
 
@@ -19,6 +19,7 @@
 - **框架/库**：Streamlit (Web 前端), OpenAI SDK, SQLite3 (本地数据库)
 - **部署与安全**：Streamlit Cloud, `.env` 环境变量管理, `secrets` 云端密钥配置
 
+
 ## ⚙️ 架构设计思路
 
 1. **用户输入**：在 Web 界面输入自然语言指令。
@@ -35,18 +36,29 @@
 
 1. **克隆项目并进入目录**
    ```bash
-   git clone https://github.com/你的用户名/ai-job-study.git
+   git clone https://github.com/Lowsz-oss/ai-job-study.git
    cd code/W14-python
-
-2，安装依赖
-bash
+   ```
+2.**安装依赖**
+```bash
 pip install -r requirements.txt
-
-3，配置环境变量
-在根目录新建 .env 文件，填入你的大模型 API Key：
-text
+```
+3.**配置环境变量**
+在根目录新建` .env 文件`，填入你的大模型 API Key：
+```text
 DASHSCOPE_API_KEY=sk-你的真实密钥
-
-4，启动 Web 应用
-bash
+```
+4.**启动 Web 应用**
+```bash
 streamlit run main.py
+```
+## 想修改/扩展项目
+
+### 换模型
+改`client.chat.completions.create`里的`model`参数（注意有两处需要换。）
+
+### 新增一个工具
+需要改三处：
+- 写一个本地函数
+- 给`tools`工具说明里面说明
+- 在`if function_name == ...`加一个分支，来调用函数
