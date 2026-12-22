@@ -28,12 +28,19 @@ for msg in st.session_state.messages:
         if msg.get("sources"):
             st.caption("参考来源:" + "; ".join(msg["sources"]))
 
-#给用户的提示
-st.caption("提示：请等待上一个问题回答完成后再提问。")
+if not st.session_state.messages:
+    st.info(
+        "您好，我是企业制度问答助手。\n\n"
+        "请直接提问公司制度相关问题。例如：\n"
+        "- 年假有几天？\n"
+        "- 请假怎么申请？\n"
+        "- 出差住宿标准是多少？\n"
+        "- 报销超过30天还能报销吗？"
+    )
 
 #用户输入
 
-if user_input :=st.chat_input("请输入问题，例如：年假有几天？",submit_mode="disable"):
+if user_input :=st.chat_input("请输入问题，例如：年假有几天？"):
     #存用户消息先存再显示
     st.session_state.messages.append({"role":"user","content":user_input})
     with st.chat_message("user"):
@@ -57,6 +64,8 @@ if user_input :=st.chat_input("请输入问题，例如：年假有几天？",su
 
     #去掉回答里的[s1][s2]标记，避免页面显示内部编号
     clean_answer = re.sub(r"\[S\d+\]", "", answer)
+    clean_answer=clean_answer.replace("不知道","当前知识库未收录该内容")
+
 
     with st.chat_message("assistant"):
         st.write(clean_answer)
