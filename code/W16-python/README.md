@@ -31,7 +31,7 @@
 
 1. **文档入库**：`PyPDFDirectoryLoader`读取`pdfs/`下所有PDF ->`RecursiveCharacterTextSplitter`切块（`chunk_size=300,chunk_overlap=80`）->存入Chroma，同时建BM25检索器。
 2. **混合检索**：`EnsembleRetriever`合并向量检索与BM25，权重`[0.5,0.5]`，取前5块。
-3. **拼装 Prompt**：按`【资料1】...【资料5】`拼进Prompt，要求模型严格依据资料回答，并用`[S1]`标注引用。
+3. **拼装 Prompt**：按`【资料1】...【资料5】`拼进Prompt，要求模型严格依据资料回答，并用`[S1]`标注引用
 4. **生成回答**：调用通义千问生成答案。
 5. **来源解析**：代码用正则解析代码用正则`r"\[S(\d+)\]"`解析`[S1]`这类标记，映射回对应资料的`source`和`page_label`，去重后返回来源列表。
 6. **网页展示**：Streamlit层拦截闲聊；其余走`ask_rag`;无来源时统一引导；显示前去掉`[S1]`。
