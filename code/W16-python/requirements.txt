@@ -8,3 +8,4 @@ jieba
 pypdf
 python-dotenv
 streamlit
+rank-bm25
