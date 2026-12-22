@@ -8,14 +8,23 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 import re   #用正则解析S1
+import streamlit as st  #【云端兼容】部署到Streamlit Cloud时，用st.secrets读取密钥
+
+#【云端路径】用当前文件所在目录拼pdfs路径，避免云端工作目录是仓库根导致找不到PDF
+BASE_DIR=os.path.dirname(os.path.abspath(__file__))
 
 #=================1，配置模型==================
 load_dotenv()
 
+#本地优先读.env;云端没有.nv就读st.secrets
+api_key=os.getenv("DASHSCOPE_API_KEY")
+if not api_key:
+    api_key=st.secrets["DASHSCOPE_API_KEY"]
+
 embeddings=OpenAIEmbeddings(
     model="text-embedding-v2",
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    api_key=api_key,
     check_embedding_ctx_length=False,
     chunk_size=10
 )
@@ -23,13 +32,13 @@ embeddings=OpenAIEmbeddings(
 llm=ChatOpenAI(
     model="qwen3.7-flash",
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    api_key=api_key,
     temperature=0.1
 )
 
 #====================2，读取文件夹下所有的PDF并切换==================
-#【改动1】：路径从单个文件改成文件夹
-pdf_dir="pdfs"
+#用BASE_DIR拼pdfs，本地和云端都能定位
+pdf_dir=os.path.join(BASE_DIR,"pdfs")
 
 #【改动2】：用PyPDFDirectoryLoader读整个文件夹
 loader=PyPDFDirectoryLoader(pdf_dir)
