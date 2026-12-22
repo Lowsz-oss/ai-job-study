@@ -59,6 +59,6 @@ streamlit run main.py
 
 ### 新增一个工具
 需要改三处：
-- 写一个本地函数
-- 给`tools`工具说明里面说明
-- 在`if function_name == ...`加一个分支，来调用函数
+- 写一个本地函数。
+- 给`tools`工具说明里面说明。
+- 在`if function_name == ...`加一个分支，来调用函数。
