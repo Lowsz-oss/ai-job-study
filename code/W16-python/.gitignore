@@ -1,0 +1,19 @@
+.env
+__pycache__/
+*.pyc
+.chroma_pdf_dir_db/
+chroma_pdf_db/
+chroma_pdf_dir_db/
+chroma_test_db/
+01-RAG-chunk*.py
+02-embedding*.py
+03-RAG-db-rag*.py
+04-langchain*.py
+05-document*.py
+06_PDF_RAG*.py
+1.py
+模板.py
+W16_LangCha*.py
+W14AI 代码万能模板.md
+test_api.py
+04_langchain_basics.py
