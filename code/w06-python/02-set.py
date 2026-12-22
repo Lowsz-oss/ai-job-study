@@ -1,9 +1,9 @@
-# scores={1,2,3,3,2,1}
-# print(scores)
-# print(type(scores))
+scores={1,2,3,3,2,1}
+print(scores)
+print(type(scores))
 txt="苹果 香蕉 橘子 橘子 香蕉 苹果"
-# test=txt.split()
-# print(test)
+test=txt.split()
+print(test)
 word=txt.split()
 counts={}
 for i in word:
