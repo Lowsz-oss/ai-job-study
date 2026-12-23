@@ -1,6 +1,6 @@
 # 项目名称
 
-👉 **[在线体验] https://ai-job-study-wf3vfjjr3gbnudhxffikxn.streamlit.app/**
+👉 **[在线体验](https://ai-job-study-wf3vfjjr3gbnudhxffikxn.streamlit.app/**)
 
 > 💡 **一句话简介**：本项目是一个基于 PDF 制度文件与混合检索构建的企业专属 RAG 问答助手。用户无需逐页翻找公司规章制度，直接提问即可获取带来源页码的答案。。
 
