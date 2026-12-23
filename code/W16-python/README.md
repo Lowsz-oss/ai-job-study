@@ -1,4 +1,4 @@
-# 项目名称
+# 企业版RAG问答知识小助手
 
 👉 **[在线体验](https://ai-job-study-wf3vfjjr3gbnudhxffikxn.streamlit.app/**)
 
