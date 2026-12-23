@@ -79,7 +79,7 @@ eval_set=[
         "expected_source": "04_费用报销与差旅制度.pdf"
     },
     {
-        "question": "怎么请假？",
+        "question": "请个假找谁批啊？",
         "expected_keywords": ["OA", "提交申请"],
         "expected_source": "03_休假与年假制度.pdf"
     },

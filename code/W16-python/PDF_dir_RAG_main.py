@@ -86,7 +86,7 @@ def ask_rag(question):
     #只拼前3块进context，防止太乱
 
 
-    for i, doc in enumerate(results[:5], start=1):
+    for i, doc in enumerate(results[:8], start=1):
         content = doc.page_content
         source_name=os.path.basename(doc.metadata['source'])
         page_label = doc.metadata['page_label']
@@ -108,7 +108,7 @@ def ask_rag(question):
     #只把被引用的编号映射回来源
     for n in cited_nums:
         idx=n-1
-        if 0 <=idx<len(results[:5]):
+        if 0 <=idx<len(results[:8]):
             doc=results[idx]
             src_item=f"{os.path.basename(doc.metadata['source'])}，第{doc.metadata['page_label']}页"
             if src_item not in sources:
